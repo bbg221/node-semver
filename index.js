@@ -91,3 +91,21 @@ module.exports = {
   compareIdentifiers: identifiers.compareIdentifiers,
   rcompareIdentifiers: identifiers.rcompareIdentifiers,
 }
+
+// Add: `parseRange(range)` - splits a range string into array of [operator, version] tuples for inspection
+function parseRange(range) {
+  var parsed = [];
+  // Match operators and versions in range string
+  var re = /(\^|~|>=?|<=?|=|<|>)?\s*([0-9a-zA-Z.-]+)/g;
+  var match;
+  while ((match = re.exec(range)) !== null) {
+    if (match[1]) {
+      parsed.push([match[1].trim(), match[2]]);
+    } else {
+      parsed.push(['=', match[0].trim()]);
+    }
+  }
+  return parsed;
+}
+
+module.exports.parseRange = parseRange;
